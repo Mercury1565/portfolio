@@ -149,23 +149,21 @@ const links = [
 </style>
 
 <script>
-  // Theme: follows the OS by default; the toggle stores an explicit choice.
+  // Theme: light by default; the toggle stores a choice of dark.
   const root = document.documentElement;
-  const mq = matchMedia('(prefers-color-scheme: dark)');
   const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
-  const systemTheme = () => (mq.matches ? 'dark' : 'light');
-  const resolved = () => root.dataset.theme ?? systemTheme();
+  const resolved = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
   const sync = () => {
     root.dataset.resolvedTheme = resolved();
     btn?.setAttribute('aria-label', resolved() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   };
   const apply = (next: string) => {
-    if (next === systemTheme()) {
+    if (next === 'dark') {
+      root.dataset.theme = 'dark';
+      localStorage.setItem('theme', 'dark');
+    } else {
       delete root.dataset.theme;
       localStorage.removeItem('theme');
-    } else {
-      root.dataset.theme = next;
-      localStorage.setItem('theme', next);
     }
     sync();
   };
@@ -179,7 +177,6 @@ const links = [
       else apply(next);
     });
   }
-  mq.addEventListener('change', sync);
   sync();
 
   // Close the mobile menu after choosing a section.

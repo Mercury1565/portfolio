@@ -8,7 +8,8 @@
    ========================================================================== */
 
 :root {
-  color-scheme: light dark;
+  /* Light by default; the nav toggle switches to dark (stored per visitor). */
+  color-scheme: light;
 
   /* Surfaces */
   --bg: light-dark(#fbfbfd, #000000);
@@ -66,7 +67,6 @@
   --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
 }
-:root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
 
 /* ---------- Reset ---------- */
@@ -252,7 +252,7 @@ a:hover { text-decoration: underline; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .prose th, .prose td { text-align: left; padding: 0.625rem 0.75rem; border-bottom: 1px solid var(--line); }
 .prose th { color: var(--text); font-weight: 600; }
-.prose img { border-radius: var(--r-md); }
+.prose img { border-radius: var(--r-md); background: #fff; }
 .prose em { color: inherit; }
 
 /* ---------- Cross-document view transitions: cards grow into their page and back (§7) ---------- */

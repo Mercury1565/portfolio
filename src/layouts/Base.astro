@@ -33,8 +33,7 @@ const ogImage = profile.photo ? new URL(url(profile.photo), Astro.site).href : u
     <meta name="author" content={profile.name} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
-    <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbfbfd" />
     <meta name="generator" content={Astro.generator} />
 
     <meta property="og:type" content={type} />
@@ -50,8 +49,7 @@ const ogImage = profile.photo ? new URL(url(profile.photo), Astro.site).href : u
     <!-- Apply a saved theme before first paint (no flash). -->
     <script is:inline>
       try {
-        const t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
       } catch {}
     </script>
   </head>
