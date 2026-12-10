@@ -10,7 +10,7 @@ Design guide: `.agents/skills/apple-design/SKILL.md` (apple-design skill)
 
 1. **Meet the assignment.** Bio (1–2 paragraphs), current research (at least 1 paragraph, one per project),
    contact info that is easy to find, a link to the CV, and extras (photo, socials, projects, interests).
-   Host it on GitHub Pages and/or `people.umich.edu/~<uniqname>`.
+   Host it on GitHub Pages and/or `public.websites.umich.edu/~<uniqname>`.
 2. **Promote the work.** A visitor (professor, recruiter, reviewer) should know who Hermon is, what the research is about,
    and how to get in touch within 10 seconds.
 3. **Grow with the PhD.** Adding a publication, talk, news item or project takes about a minute in the
@@ -112,11 +112,11 @@ A small web app built for this site's content types:
 - **Primary: GitHub Pages** through a GitHub Action on every push to `main`.
   - Option 1: keep the repo name `portfolio` → `https://mercury1565.github.io/portfolio/`
   - Option 2: rename the repo to `Mercury1565.github.io` → `https://mercury1565.github.io/` (cleaner, recommended)
-- **Assignment mirror: UMich web space** → `https://people.umich.edu/~<uniqname>/`
-  - You run `make webspace` once (part a of the ITS guide; needs your UMich login and Duo, so I can't do it).
+- **Assignment mirror: UMich web space** → `https://public.websites.umich.edu/~<uniqname>/`
+  - You run `make webspace` once (part a of the ITS guide; needs your UMich login, so I can't do it).
   - `npm run deploy:umich` builds with the correct base path and uploads `dist/` to
     `sftp.itd.umich.edu:/afs/umich.edu/user/<u>/<uniqname>/Public/html/` with `sftp`/`rsync`. You run it
-    because it needs your Kerberos password and Duo.
+    because it needs your UMich (Kerberos) password and any Okta step.
   - Because AFS can't be updated from GitHub Actions, the admin's edits go live on GitHub Pages automatically.
     The UMich copy is either refreshed with one command or replaced with a tiny redirect page to the main site.
 - **Optional:** a custom domain (`hermonabdissa.com`, about $12 a year) pointed at GitHub Pages.
@@ -175,7 +175,7 @@ A2SV task repos, job_backend_escalate, mereb_firebase_dev_test, TutorHub forks, 
 
 - **Admin:** local only (`npm run admin`), publishing with git commit + push. A hosted admin can come later.
 - **Address:** `hermon.github.io` isn't available (the GitHub username `hermon` belongs to someone else),
-  so the site is at `https://mercury1565.github.io/portfolio/`. UMich mirror: `people.umich.edu/~hermong/`.
+  so the site is at `https://mercury1565.github.io/portfolio/`. UMich mirror: `public.websites.umich.edu/~hermong/`.
 - **Accepted paper:** left out; Hermon will add it through the site manager.
 - **Advisor/lab:** Prof. Valeria Bertacco, AB Lab (CSE, UMich).
 - **LUT-Lock and PVA projects:** OK to feature.

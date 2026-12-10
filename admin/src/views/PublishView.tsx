@@ -62,9 +62,9 @@ export function PublishView({ git, onDone }: { git: GitStatus; onDone: () => voi
       </section>
 
       <section className="panel">
-        <h2>UMich copy (people.umich.edu/~hermong)</h2>
+        <h2>UMich copy (public.websites.umich.edu/~hermong)</h2>
         <p className="muted small">
-          The UMich server needs your UMich password and Duo, so it can't update on its own. After publishing, run this in a terminal in
+          The UMich server needs you to log in with your uniqname and UMich password (plus Okta Verify if asked), so it can't update on its own. After publishing, run this in a terminal in
           the project folder:
         </p>
         <pre className="log">npm run deploy:umich</pre>

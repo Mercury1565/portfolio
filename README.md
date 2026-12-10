@@ -3,7 +3,7 @@
 My academic website, plus a local **site manager** for updating it without touching code.
 
 - **Live (GitHub Pages):** https://mercury1565.github.io/portfolio/
-- **UMich mirror:** https://people.umich.edu/~hermong/
+- **UMich mirror:** https://public.websites.umich.edu/~hermong/
 
 ## Updating the site (day to day)
 
@@ -41,11 +41,16 @@ Everything is plain files, so you can also edit `content/` directly in an editor
 2. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Every push to `main` now deploys (`.github/workflows/deploy.yml`).
 
-### UMich web space (people.umich.edu/~hermong)
-1. Follow ITS's guide, *Create your web space directory*, part (a): run the **make webspace** tool.
-   This creates `Public/html` in your AFS home with the right permissions.
+### UMich web space (public.websites.umich.edu/~hermong)
+1. Create your web space once, using ITS's [make webspace tool](https://teamdynamix.umich.edu/TDClient/30/Portal/KB/ArticleDet?ID=7243),
+   or run `ssh hermong@login.itd.umich.edu` and then `~umweb/bin/make-webspace`.
+   This creates `~/Public/html` in your AFS home with the right permissions. A brand-new AFS home
+   can take up to 24 hours to show up on the web server.
 2. From this folder run `npm run deploy:umich`. It builds the site for `/~hermong/` and uploads it to
-   `sftp.itd.umich.edu:Public/html/` with `scp`. Enter your UMich password and approve Duo when asked.
+   `sftp.itd.umich.edu:Public/html/` with `scp`.
+   - `hermong@sftp.itd.umich.edu` is ssh's *user@host* format (your uniqname at the server), not an email address.
+   - The password is your UMich (Kerberos) password, the same one you use for Okta. Nothing appears while you type.
+   - If UMich asks for a second step, approve it in Okta Verify.
    Try `npm run deploy:umich -- --dry` first to build without uploading.
    Override with `UMICH_UNIQNAME`, `UMICH_HOST` or `UMICH_DIR` if needed.
 
