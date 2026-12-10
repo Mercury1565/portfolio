@@ -18,8 +18,7 @@ order: 2
 ---
 
 A hardware-security project protecting a processor against untrusted foundries, which could
-otherwise overproduce, clone, or plant Trojans in a chip. The research side of the project is
-described on its [research page](../../research/lut-lock-processor/).
+otherwise overproduce, clone, or plant Trojans in a chip.
 
 ## What's in the repo
 
