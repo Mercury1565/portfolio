@@ -1,0 +1,21 @@
+---
+// /cv/ → the current CV PDF, so the link you share never changes.
+import Base from '../layouts/Base.astro';
+import { profile, url } from '../lib/site';
+const target = profile.cv ? url(profile.cv) : null;
+---
+{target ? (
+  <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta http-equiv="refresh" content={`0; url=${target}`} />
+      <link rel="canonical" href={target} />
+      <title>CV · {profile.name}</title>
+    </head>
+    <body><p>Redirecting to <a href={target}>the CV</a>…</p></body>
+  </html>
+) : (
+  <Base title="CV">
+    <section class="section container"><h1 class="h2">CV</h1><p class="lede">The CV is being updated. Please check back soon, or <a href={`mailto:${profile.email}`}>email me</a> for a copy.</p></section>
+  </Base>
+)}

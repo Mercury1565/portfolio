@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/site';
+
+interface Props { entry: CollectionEntry<'research'>; compact?: boolean }
+const { entry, compact = false } = Astro.props;
+const { title, summary, status, period, tags } = entry.data;
+---
+<article class:list={['card interactive research-card', { compact }]} style={`view-transition-name: research-${entry.id}`}>
+  <div class="rc-meta">
+    {status === 'current'
+      ? <span class="badge positive"><span class="dot" />Ongoing</span>
+      : <span class="badge warm">Earlier work</span>}
+    {period && <span class="small muted">{period}</span>}
+  </div>
+  <h3 class="h3"><a class="stretched" href={url(`/research/${entry.id}/`)}>{title}</a></h3>
+  {!compact && <p class="rc-summary">{summary}</p>}
+  {compact && <p class="rc-summary clamp">{summary}</p>}
+  {tags.length > 0 && (
+    <ul class="chips" role="list" aria-label="Topics">
+      {tags.map((t) => <li class="chip">{t}</li>)}
+    </ul>
+  )}
+  <span class="text-link" aria-hidden="true">Read more <span class="arrow">→</span></span>
+</article>
+
+<style>
+  .research-card { display: grid; gap: 0.875rem; padding: clamp(1.5rem, 3.5vw, 2.25rem); align-content: start; }
+  .rc-meta { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .rc-summary { color: var(--text-2); max-width: 48rem; }
+  .clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .research-card h3 a { color: var(--text); }
+  .text-link { color: var(--accent); margin-top: 0.25rem; }
+  .research-card:hover .arrow { transform: translateX(3px); }
+</style>

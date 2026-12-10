@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-umich/
+admin/dist/
+.astro/
+.DS_Store
+*.log
+.env

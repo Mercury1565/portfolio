@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getNews, fmtMonth, isoDate, profile } from '../lib/site';
+
+const items = await Promise.all((await getNews()).map(async (n) => ({ entry: n, Content: (await render(n)).Content })));
+---
+<Base title="News" description={`News and updates from ${profile.name}.`}>
+  <section class="section container">
+    <header class="section-head"><h1 class="h2">News</h1></header>
+    <ol class="news-list" role="list">
+      {items.map(({ entry, Content }) => (
+        <li>
+          <time datetime={isoDate(entry.data.date)}>{fmtMonth(entry.data.date)}</time>
+          <div class="news-text"><Content /></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .news-list { list-style: none; padding: 0; max-width: 48rem; }
+  .news-list li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.25rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+  .news-list time { font-size: 0.875rem; color: var(--text-3); font-variant-numeric: tabular-nums; padding-top: 0.125rem; }
+  .news-text { color: var(--text-2); }
+  .news-text :global(strong) { color: var(--text); font-weight: 600; }
+  @media (max-width: 40rem) { .news-list li { grid-template-columns: 1fr; gap: 0.125rem; } }
+</style>

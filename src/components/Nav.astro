@@ -1,0 +1,212 @@
+---
+import Icon from './Icon.astro';
+import { navSections, profile, url } from '../lib/site';
+
+const { items, hasNotes } = await navSections();
+const links = [
+  ...items.map((i) => ({ href: url(`/#${i.id}`), label: i.label, section: i.id })),
+  ...(hasNotes ? [{ href: url('/notes/'), label: 'Notes', section: '' }] : []),
+];
+---
+<header class="site-nav">
+  <nav class="container nav-inner" aria-label="Main">
+    <a class="brand" href={url('/')}>{profile.name}</a>
+    <ul class="nav-links" role="list">
+      {links.map((l) => (
+        <li><a href={l.href} data-section={l.section || undefined}>{l.label}</a></li>
+      ))}
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn nav-icon theme-toggle" type="button" hidden aria-label="Switch theme">
+        <Icon name="moon" class="i-moon" />
+        <Icon name="sun" class="i-sun" />
+      </button>
+      <button class="icon-btn nav-icon menu-btn" type="button" popovertarget="nav-menu" aria-label="Open menu">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </nav>
+  <div id="nav-menu" class="nav-menu" popover>
+    <ul role="list">
+      {links.map((l) => (
+        <li><a href={l.href}>{l.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<style>
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--material);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
+  /* Scroll-edge effect: the hairline appears only once content scrolls under the bar. */
+  .site-nav::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: var(--line);
+  }
+  @supports (animation-timeline: scroll()) {
+    .site-nav::after {
+      animation: edge-in linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 3rem;
+    }
+    @keyframes edge-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  }
+  .nav-inner {
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .brand {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-right: auto;
+    white-space: nowrap;
+  }
+  .brand:hover { text-decoration: none; }
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0;
+  }
+  .nav-links a {
+    display: block;
+    padding: 0.375rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    letter-spacing: -0.008em;
+    color: var(--text-2);
+    transition: color 160ms ease, background-color 160ms ease;
+  }
+  .nav-links a:hover { color: var(--text); text-decoration: none; background: var(--fill); }
+  .nav-links a.is-active { color: var(--text); background: var(--fill); }
+  .nav-actions { display: flex; gap: 0.375rem; }
+  .nav-icon { width: 2.25rem; height: 2.25rem; background: transparent; }
+  .nav-icon :global(svg) { width: 1.125rem; height: 1.125rem; }
+  .theme-toggle :global(.i-sun) { display: none; }
+  :global(html[data-resolved-theme='dark']) .theme-toggle :global(.i-sun) { display: block; }
+  :global(html[data-resolved-theme='dark']) .theme-toggle :global(.i-moon) { display: none; }
+  .menu-btn { display: none; }
+
+  /* Mobile menu: a light material panel that grows from the button that opened it (§7). */
+  .nav-menu {
+    inset: auto;
+    top: calc(var(--nav-h) + 0.5rem);
+    right: var(--gutter);
+    margin: 0;
+    min-width: 13rem;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: var(--r-md);
+    color: var(--text);
+    background: color-mix(in srgb, var(--bg-elev) 82%, transparent);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+    box-shadow: var(--shadow-lg);
+    outline: 1px solid var(--line);
+    transform-origin: top right;
+    opacity: 0;
+    transform: scale(0.92);
+    transition:
+      opacity 180ms ease,
+      transform var(--spring-fast-dur) var(--spring-fast),
+      overlay var(--spring-fast-dur) allow-discrete,
+      display var(--spring-fast-dur) allow-discrete;
+  }
+  .nav-menu:popover-open { opacity: 1; transform: none; }
+  @starting-style {
+    .nav-menu:popover-open { opacity: 0; transform: scale(0.92); }
+  }
+  .nav-menu ul { list-style: none; padding: 0; }
+  .nav-menu a {
+    display: block;
+    padding: 0.75rem 0.875rem;
+    border-radius: var(--r-sm);
+    color: var(--text);
+    font-size: 1.0625rem;
+  }
+  .nav-menu a:hover, .nav-menu a:active { background: var(--fill); text-decoration: none; }
+
+  @media (max-width: 52rem) {
+    .nav-links { display: none; }
+    .menu-btn { display: inline-grid; }
+  }
+</style>
+
+<script>
+  // Theme: follows the OS by default; the toggle stores an explicit choice.
+  const root = document.documentElement;
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const systemTheme = () => (mq.matches ? 'dark' : 'light');
+  const resolved = () => root.dataset.theme ?? systemTheme();
+  const sync = () => {
+    root.dataset.resolvedTheme = resolved();
+    btn?.setAttribute('aria-label', resolved() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  const apply = (next: string) => {
+    if (next === systemTheme()) {
+      delete root.dataset.theme;
+      localStorage.removeItem('theme');
+    } else {
+      root.dataset.theme = next;
+      localStorage.setItem('theme', next);
+    }
+    sync();
+  };
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const next = resolved() === 'dark' ? 'light' : 'dark';
+      // Ease the brightness change with a cross-fade instead of a hard cut (§14).
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !reduce) document.startViewTransition(() => apply(next));
+      else apply(next);
+    });
+  }
+  mq.addEventListener('change', sync);
+  sync();
+
+  // Close the mobile menu after choosing a section.
+  const menu = document.getElementById('nav-menu');
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) menu.hidePopover();
+  });
+
+  // Wayfinding: highlight the section currently in view.
+  const navLinks = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>('.nav-links a[data-section]').forEach((a) => {
+    navLinks.set(a.dataset.section!, a);
+  });
+  const sections = [...navLinks.keys()]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => !!el);
+  if (sections.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          navLinks.forEach((a) => a.classList.remove('is-active'));
+          navLinks.get(entry.target.id)?.classList.add('is-active');
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+</script>

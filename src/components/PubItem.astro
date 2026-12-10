@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { isMe, statusLabel, url } from '../lib/site';
+
+interface Props { entry: CollectionEntry<'publications'> }
+const { entry } = Astro.props;
+const { title, authors, venue, venueShort, year, status, links, doi, award, bibtex } = entry.data;
+const allLinks = [...links, ...(doi ? [{ label: 'DOI', url: `https://doi.org/${doi}` }] : [])];
+---
+<li class="pub">
+  <div class="pub-venue-tag" aria-hidden="true">{venueShort ?? year}</div>
+  <div class="pub-main">
+    <h3 class="pub-title">{title}</h3>
+    <p class="pub-authors">
+      {authors.map((a, i) => (
+        <Fragment>
+          {isMe(a) ? <strong>{a.replace(/\*/g, '')}</strong> : <span>{a}</span>}{i < authors.length - 1 ? ', ' : ''}
+        </Fragment>
+      ))}
+    </p>
+    <p class="pub-meta">
+      <span><em>{venue}</em>, {year}</span>
+      {status !== 'published' && <span class="badge">{statusLabel[status]}</span>}
+      {award && <span class="badge warm">{award}</span>}
+    </p>
+    {(allLinks.length > 0 || bibtex) && (
+      <div class="pub-links">
+        {allLinks.map((l) => <a class="pill" href={url(l.url)} target="_blank" rel="noopener">{l.label}</a>)}
+        {bibtex && <button class="pill copy-bib" type="button" data-bibtex={bibtex}>BibTeX</button>}
+      </div>
+    )}
+  </div>
+</li>
+
+<style>
+  .pub { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.25rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  .pub:first-child { border-top: 0; padding-top: 0.5rem; }
+  .pub-venue-tag { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 600; color: var(--text-3); padding-top: 0.2rem; }
+  .pub-title { font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.014em; font-weight: 600; }
+  .pub-authors { color: var(--text-2); margin-top: 0.25rem; }
+  .pub-authors strong { color: var(--text); font-weight: 600; }
+  .pub-meta { color: var(--text-3); margin-top: 0.125rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .pub-links { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.75rem; }
+  .pill {
+    display: inline-flex; align-items: center; min-height: 2rem; padding: 0 0.75rem;
+    border: 0; border-radius: 999px; background: var(--fill); color: var(--text-2);
+    font-size: 0.8125rem; font-weight: 500; cursor: pointer; text-decoration: none !important;
+    transition: transform var(--spring-fast-dur) var(--spring-fast), background-color 160ms ease;
+  }
+  .pill:hover { background: var(--fill-strong); color: var(--text); }
+  .pill:active { transform: scale(0.95); transition-duration: 90ms; }
+  .pill[data-copied] { background: var(--positive-tint); color: var(--positive); }
+  @media (max-width: 40rem) {
+    .pub { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>
+
+<script>
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.copy-bib');
+    if (!btn) return;
+    await navigator.clipboard.writeText(btn.dataset.bibtex ?? '');
+    btn.dataset.copied = '';
+    btn.textContent = 'Copied';
+    setTimeout(() => { delete btn.dataset.copied; btn.textContent = 'BibTeX'; }, 1600);
+  });
+</script>

@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { url, isExternal } from '../lib/site';
+
+interface Props {
+  vtName: string;
+  back: { href: string; label: string };
+  title: string;
+  summary?: string;
+  badge?: { text: string; tone?: 'positive' | 'warm' | '' };
+  meta?: string;
+  chips?: string[];
+  links?: { label: string; url: string; icon?: string }[];
+  image?: string;
+  imageAlt?: string;
+  /** Emphasize the first link as the primary action. */
+  primaryFirst?: boolean;
+}
+const { vtName, back, title, summary, badge, meta, chips = [], links = [], image, imageAlt, primaryFirst = true } = Astro.props;
+---
+<div class="container detail-top">
+  <a class="back text-link" href={back.href}><Icon name="arrow-left" /> {back.label}</a>
+  <header class="card detail-card" style={`view-transition-name: ${vtName}`}>
+    {image && <img class="detail-img" src={url(image)} alt={imageAlt ?? ''} width="1200" height="740" />}
+    <div class="detail-body">
+      {(badge || meta) && (
+        <div class="detail-meta">
+          {badge && <span class:list={['badge', badge.tone]}>{badge.tone === 'positive' && <span class="dot" />}{badge.text}</span>}
+          {meta && <span class="small muted">{meta}</span>}
+        </div>
+      )}
+      <h1 class="h2">{title}</h1>
+      {summary && <p class="lede">{summary}</p>}
+      {chips.length > 0 && <ul class="chips" role="list">{chips.map((c) => <li class="chip">{c}</li>)}</ul>}
+      {links.length > 0 && (
+        <div class="detail-links">
+          {links.map((l, i) => (
+            <a class:list={['btn', { 'btn-primary': primaryFirst && i === 0 }]} href={url(l.url)} target={isExternal(l.url) ? '_blank' : undefined} rel="noopener">
+              {l.icon && <Icon name={l.icon} />}{l.label}{isExternal(l.url) && !l.icon && <Icon name="arrow-up-right" />}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </header>
+</div>
+
+<style>
+  .detail-top { padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+  .back { margin-bottom: 1.25rem; }
+  .back :global(svg) { width: 1rem; height: 1rem; }
+  .detail-card { overflow: clip; }
+  .detail-img { width: 100%; max-height: 28rem; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); }
+  .detail-body { display: grid; gap: 1rem; padding: clamp(1.75rem, 5vw, 3.25rem); }
+  .detail-meta { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+  .detail-body .lede { max-width: 46rem; }
+  .detail-links { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 0.5rem; }
+</style>

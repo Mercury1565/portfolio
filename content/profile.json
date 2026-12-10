@@ -1,0 +1,107 @@
+{
+  "name": "Hermon Abdissa",
+  "fullName": "Hermon Getachew Abdissa",
+  "authorAliases": [
+    "Hermon Getachew Abdissa",
+    "Hermon G. Abdissa",
+    "H. Abdissa",
+    "H. G. Abdissa"
+  ],
+  "title": "Ph.D. Student",
+  "department": "Computer Science and Engineering",
+  "university": "University of Michigan",
+  "tagline": "I study how to make perception for autonomous machines faster and cheaper, from the algorithm down to the hardware that runs it.",
+  "bio": [
+    "I'm a first-year Ph.D. student in Computer Science and Engineering at the University of Michigan, where I work in the AB Lab with [Prof. Valeria Bertacco](https://web.eecs.umich.edu/~valeria/). My research sits where computer architecture meets the workloads that run on it. Right now I focus on 3D perception for autonomous machines: finding the work a LiDAR detector repeats from one frame to the next, skipping it safely, and mapping what remains onto the accelerators inside today's vehicles. I'm also interested in hardware security and in tools that make digital design easier to build and debug.",
+    "Before Michigan, I earned a B.Sc. in Electrical and Computer Engineering from Addis Ababa University (CGPA 3.82/4.0). My thesis used graph neural networks to predict branch behavior directly from compiler IR. Along the way I trained at Africa to Silicon Valley (A2SV) and worked as a software engineer, building backend systems for national e-procurement platforms in Malawi and Sierra Leone, an e-learning platform, and automation tools for micro-finance institutions in Ethiopia. Going forward, I want to build computing systems that are efficient and dependable enough to run anywhere, and to help bring that kind of computing to more people."
+  ],
+  "email": "hermong@umich.edu",
+  "location": "Ann Arbor, Michigan",
+  "office": "",
+  "photo": "",
+  "photoAlt": "Portrait of Hermon Abdissa",
+  "cv": "",
+  "cvUpdated": "",
+  "advisor": {
+    "name": "Prof. Valeria Bertacco",
+    "url": "https://web.eecs.umich.edu/~valeria/"
+  },
+  "lab": {
+    "name": "AB Lab",
+    "url": ""
+  },
+  "social": {
+    "github": "https://github.com/Mercury1565",
+    "linkedin": "https://www.linkedin.com/in/hermon-getachew",
+    "scholar": "",
+    "orcid": "",
+    "x": "",
+    "bluesky": ""
+  },
+  "education": [
+    {
+      "degree": "Ph.D., Computer Science and Engineering",
+      "school": "University of Michigan, Ann Arbor",
+      "period": "2026 – present",
+      "note": "Advisor: Prof. Valeria Bertacco · AB Lab"
+    },
+    {
+      "degree": "B.Sc., Electrical and Computer Engineering",
+      "school": "Addis Ababa University",
+      "period": "2021 – 2025",
+      "note": "CGPA 3.82/4.0 · Thesis graded 99/100"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Software Engineer",
+      "org": "PitronTech",
+      "url": "https://pitrontech.et/",
+      "period": "Jan 2026 – Jul 2026",
+      "location": "Addis Ababa",
+      "summary": "Automation software for micro-finance institutions and SACCOs, including FinOS."
+    },
+    {
+      "role": "Software Engineer",
+      "org": "Perago Information Systems",
+      "url": "https://www.peragosystems.com/",
+      "period": "Oct 2024 – Jan 2026",
+      "location": "Addis Ababa",
+      "summary": "Backend (NestJS, PostgreSQL) for the national e-procurement platforms of Malawi and Sierra Leone."
+    },
+    {
+      "role": "Backend Developer",
+      "org": "WeyTech",
+      "url": "https://weyraet.com/",
+      "period": "Jan 2025 – Mar 2025",
+      "location": "Addis Ababa",
+      "summary": "Express.js backend and new features for VStu, an e-learning platform with 5,000+ users."
+    },
+    {
+      "role": "Software Engineer",
+      "org": "Africa to Silicon Valley (A2SV)",
+      "url": "https://a2sv.org/",
+      "period": "Nov 2023 – Jan 2025",
+      "location": "Addis Ababa",
+      "summary": "1,000+ hours of algorithms training (850+ problems solved) and backend work in Python and Go."
+    }
+  ],
+  "interests": [
+    {
+      "title": "Soccer",
+      "text": "Watching it, playing it, and arguing about it.",
+      "icon": "soccer"
+    },
+    {
+      "title": "Movies",
+      "text": "Always up for a good film, old or new.",
+      "icon": "film"
+    },
+    {
+      "title": "Oldies but goodies",
+      "text": "The Eagles, Queen, Don Williams, and anything else that has stood the test of time.",
+      "icon": "music"
+    }
+  ],
+  "seoDescription": "Hermon Abdissa is a Ph.D. student in Computer Science and Engineering at the University of Michigan (AB Lab, advised by Prof. Valeria Bertacco), working on efficient perception systems and computer architecture."
+}

@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { url } from '../lib/site';
+
+interface Props { entry: CollectionEntry<'projects'> }
+const { entry } = Astro.props;
+const { title, summary, tech, repo, demo, image, imageAlt, year } = entry.data;
+---
+<article class="card interactive project-card" style={`view-transition-name: project-${entry.id}`}>
+  <div class="pc-media">
+    {image
+      ? <img src={url(image)} alt={imageAlt ?? ''} loading="lazy" decoding="async" width="1200" height="740" />
+      : (
+        <div class="pc-cover" aria-hidden="true">
+          <span class="pc-cover-title">{title}</span>
+          <span class="pc-cover-tech">{tech.slice(0, 3).join(' · ')}</span>
+        </div>
+      )}
+  </div>
+  <div class="pc-body">
+    <div class="pc-head">
+      <h3 class="h3"><a class="stretched" href={url(`/projects/${entry.id}/`)}>{title}</a></h3>
+      {year && <span class="small muted">{year}</span>}
+    </div>
+    <p class="pc-summary">{summary}</p>
+    <ul class="chips" role="list" aria-label="Technologies">
+      {tech.map((t) => <li class="chip">{t}</li>)}
+    </ul>
+    {(repo || demo) && (
+      <div class="pc-links above">
+        {repo && <a class="text-link" href={repo} target="_blank" rel="noopener"><Icon name="github" class="li" /> Code</a>}
+        {demo && <a class="text-link" href={demo} target="_blank" rel="noopener">Live demo <Icon name="arrow-up-right" class="li" /></a>}
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .project-card { display: flex; flex-direction: column; }
+  .pc-media { aspect-ratio: 16 / 9.5; background: var(--bg-sunk); overflow: hidden; border-bottom: 1px solid var(--line); }
+  .pc-media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform var(--spring-dur) var(--spring); }
+  @media (hover: hover) { .project-card:hover .pc-media img { transform: scale(1.025); } }
+  .pc-cover {
+    height: 100%;
+    display: grid;
+    align-content: end;
+    gap: 0.25rem;
+    padding: 1.5rem;
+    background:
+      radial-gradient(120% 90% at 0% 0%, var(--accent-tint), transparent 60%),
+      radial-gradient(90% 90% at 100% 100%, var(--fill-strong), transparent 70%),
+      var(--bg-sunk);
+  }
+  .pc-cover-title { font-family: var(--font-mono); font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.03em; font-weight: 600; color: var(--text); }
+  .pc-cover-tech { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-3); }
+  .pc-body { display: grid; gap: 0.75rem; padding: 1.5rem; flex: 1; align-content: start; }
+  .pc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .pc-head a { color: var(--text); }
+  .pc-summary { color: var(--text-2); font-size: 1rem; line-height: 1.55; }
+  .pc-links { display: flex; gap: 1.25rem; margin-top: 0.25rem; }
+  .pc-links :global(.li) { width: 1rem; height: 1rem; }
+</style>

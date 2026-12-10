@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getNotes, fmtDate, isoDate, url, profile } from '../../lib/site';
+
+const notes = await getNotes();
+---
+<Base title="Notes" description={`Writing by ${profile.name}.`}>
+  <section class="section container">
+    <header class="section-head"><h1 class="h2">Notes</h1><p class="lede">Occasional writing on research, systems, and grad school.</p></header>
+    {notes.length === 0 && <p class="muted">Nothing here yet.</p>}
+    <ol class="notes" role="list">
+      {notes.map((n) => (
+        <li class="card interactive note" style={`view-transition-name: note-${n.id}`}>
+          <time class="small muted" datetime={isoDate(n.data.date)}>{fmtDate(n.data.date)}{n.data.draft && ' · Draft'}</time>
+          <h2 class="h3"><a class="stretched" href={url(`/notes/${n.id}/`)}>{n.data.title}</a></h2>
+          {n.data.summary && <p>{n.data.summary}</p>}
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .notes { list-style: none; padding: 0; display: grid; gap: 1rem; max-width: 48rem; }
+  .note { padding: 1.5rem 1.75rem; display: grid; gap: 0.375rem; }
+  .note a { color: var(--text); }
+  .note p { color: var(--text-2); }
+</style>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PubItem from '../components/PubItem.astro';
+import { getPublications, groupByYear, profile } from '../lib/site';
+
+const groups = groupByYear(await getPublications());
+---
+<Base title="Publications" description={`Publications by ${profile.name}.`}>
+  <section class="section container">
+    <header class="section-head">
+      <h1 class="h2">Publications</h1>
+      {profile.social.scholar && <p><a class="text-link" href={profile.social.scholar}>Google Scholar profile <span class="arrow">→</span></a></p>}
+    </header>
+    {groups.length === 0 && <p class="muted">Publications will appear here soon.</p>}
+    {groups.map(([year, items]) => (
+      <section class="year" aria-labelledby={`y-${year}`}>
+        <h2 id={`y-${year}`} class="h3 year-title">{year}</h2>
+        <ol class="pub-list" role="list">{items.map((p) => <PubItem entry={p} />)}</ol>
+      </section>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .year + .year { margin-top: 3rem; }
+  .year-title { color: var(--text-3); margin-bottom: 0.5rem; }
+  .pub-list { list-style: none; padding: 0; }
+</style>

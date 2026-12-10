@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DetailHeader from '../../components/DetailHeader.astro';
+import { getNotes, fmtDate, url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary} type="article">
+  <DetailHeader
+    vtName={`note-${entry.id}`}
+    back={{ href: url('/notes/'), label: 'Notes' }}
+    title={d.title}
+    summary={d.summary}
+    meta={fmtDate(d.date)}
+    chips={d.tags}
+  />
+  <article class="container detail-content"><div class="prose"><Content /></div></article>
+</Base>
+
+<style>
+  .detail-content { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(4rem, 10vw, 7rem); }
+</style>

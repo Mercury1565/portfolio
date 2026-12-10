@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DetailHeader from '../../components/DetailHeader.astro';
+import { url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('research');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary} type="article">
+  <DetailHeader
+    vtName={`research-${entry.id}`}
+    back={{ href: url('/#research'), label: 'Research' }}
+    title={d.title}
+    summary={d.summary}
+    badge={d.status === 'current' ? { text: 'Ongoing', tone: 'positive' } : { text: 'Earlier work', tone: 'warm' }}
+    meta={d.period}
+    chips={d.tags}
+    links={d.links.map((l) => ({ ...l, icon: /github\.com/.test(l.url) ? 'github' : undefined }))}
+    image={d.image}
+    imageAlt={d.imageAlt}
+    primaryFirst={d.links.length === 1}
+  />
+  <article class="container detail-content">
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  .detail-content { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(4rem, 10vw, 7rem); }
+</style>
